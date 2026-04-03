@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "automaintainer-spend-guard",
+  "name": "AutoMaintainer Spend Guard",
+  "action": "deny",
+  "executable": "./scripts/ows-policy-check.ts",
+  "config": {
+    "maxSingleSpendUsd": 50,
+    "maxDailySpendUsd": 200,
+    "requireTestsPassed": true
+  }
+}

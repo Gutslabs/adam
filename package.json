@@ -1,0 +1,42 @@
+{
+  "name": "adam",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "overrides": {
+    "bn.js": "5.2.3"
+  },
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "dev:web": "cd apps/web && bun run dev",
+    "build:web": "cd apps/web && bun run build",
+    "test": "bun test",
+    "test:smoke": "bun test test/smoke && cd apps/web && bun run smoke",
+    "check": "tsc --noEmit",
+    "check:web": "cd apps/web && bun run typecheck",
+    "wallet:init": "bun scripts/init-ows-wallet.ts",
+    "wallet:balance": "bun scripts/get-wallet-balance.ts",
+    "store:backfill:supabase": "bun scripts/backfill-project-store-to-supabase.ts",
+    "ngrok": "bun scripts/start-ngrok.ts",
+    "tunnel:webhook": "bunx localtunnel --port 3000 --print-requests",
+    "webhook:setup": "bun scripts/setup-github-webhook.ts"
+  },
+  "dependencies": {
+    "@e2b/code-interpreter": "^2.4.0",
+    "@open-wallet-standard/core": "^1.2.0",
+    "@supabase/supabase-js": "^2.101.1",
+    "@xmtp/node-sdk": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "hono": "^4.12.10",
+    "ngrok": "^5.0.0-beta.2",
+    "octokit": "^5.0.5",
+    "viem": "^2.47.6"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}

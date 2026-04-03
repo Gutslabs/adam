@@ -1,0 +1,37 @@
+# dependencies
+node_modules
+
+# output
+dist
+out
+coverage
+*.tgz
+*.lcov
+apps/web/.next
+apps/web/out
+
+# logs
+logs
+*.log
+report.*.json
+
+# env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# cache / editor
+.cache
+.eslintcache
+*.tsbuildinfo
+.DS_Store
+.idea
+
+# runtime data
+.local
+data
+*.db
+*.db3
